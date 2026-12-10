@@ -11,7 +11,11 @@
 
 ### React란
 
-> React는 화면(UI)을 컴포넌트 단위로 나눠 만드는 자바스크립트 라이브러리이다. 데이터(state)가 바뀌면 바뀐 부분만 다시 그려 주고, 화면을 선언적으로 표현한다. 한 페이지에서 화면 조각만 갈아 끼우는 SPA(Single Page Application)를 만드는 데 쓰며, 서버와는 JSON으로 데이터를 주고받는다. 이 저장소의 프로젝트는 Create React App(CRA)으로 만들었고 React 19를 사용한다.
+> React는 화면을 컴포넌트 단위로 나눠 만드는 자바스크립트 라이브러리다.
+
+- state가 바뀌면 바뀐 부분만 다시 그린다.
+- 한 페이지에서 화면 조각을 바꾸는 SPA를 만들며, 서버와는 JSON을 주고받는다.
+- 예제는 Create React App(CRA)과 React 19를 쓴다.
 
 ---
 
@@ -27,7 +31,9 @@
 
 ### 프로젝트 생성과 실행
 
-> `npx create-react-app 프로젝트이름`으로 프로젝트를 만들고 `npm start`로 개발 서버(기본 포트 3000)를 실행한다. 이미 받은 프로젝트는 `package.json`의 라이브러리를 `npm install`로 설치한 뒤 실행한다. `node_modules` 폴더는 용량이 커서 저장소에 올리지 않고 `.gitignore`로 제외한다.
+> `npx create-react-app 프로젝트이름`으로 만들고 `npm start`로 실행한다(포트 3000).
+
+받은 프로젝트는 `npm install` 후 실행한다. `node_modules`는 `.gitignore`로 제외한다.
 
 <br>
 
