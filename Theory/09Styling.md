@@ -1,6 +1,6 @@
 # Styling
 
-- [스타일을 적용하는 방법](#스타일을-적용하는-방법)
+- [스타일 적용 방법](#스타일-적용-방법)
 - [인라인과 CSS 파일](#인라인과-css-파일)
 - [SCSS](#scss)
 - [React Bootstrap](#react-bootstrap)
@@ -10,7 +10,7 @@
 
 ---
 
-### 스타일을 적용하는 방법
+### 스타일 적용 방법
 
 | 방법 | 설명 |
 | --- | --- |
@@ -23,7 +23,7 @@
 
 ### 인라인과 CSS 파일
 
-> JSX에서는 `class` 대신 `className`, `tabindex` 대신 `tabIndex`처럼 camelCase 속성을 쓴다. 바닐라 부트스트랩의 모달은 `data-bs-*` 속성으로 열고 닫으며 부트스트랩 JS가 로드되어 있어야 동작한다.
+> JSX의 속성은 `className`, `tabIndex`처럼 camelCase다. 부트스트랩 모달(`data-bs-*`)은 부트스트랩 JS가 있어야 동작한다.
 
 <br>
 
@@ -33,7 +33,9 @@
 
 ### SCSS
 
-> SCSS는 선택자를 안에 중첩해서 쓸 수 있어 반복이 줄어든다. `npm install sass`로 설치하면 `.scss` 파일을 import할 때 CSS로 변환된다.
+> SCSS는 선택자를 중첩해 쓸 수 있다.
+
+`npm install sass`를 하면 `.scss`를 import해 쓴다.
 
 <br>
 
@@ -52,7 +54,11 @@
 
 ### React Bootstrap
 
-> 부트스트랩을 클래스 이름 대신 컴포넌트로 쓰게 해 주는 라이브러리이다. `npm install bootstrap react-bootstrap`으로 설치하고 `<Button variant="primary">`처럼 색상을 `variant`로 지정한다. 부트스트랩 스타일은 SCSS에서 `@import '~bootstrap/scss/bootstrap'`으로 가져온다.
+> React Bootstrap은 부트스트랩을 컴포넌트로 쓰는 라이브러리다.
+
+- `npm install bootstrap react-bootstrap`
+- 색상은 `<Button variant="primary">`로 지정
+- 스타일은 `@import '~bootstrap/scss/bootstrap'`
 
 <br>
 
@@ -62,7 +68,7 @@
 
 ### 연습문제
 
-> CSS, SCSS, 인라인 스타일, React Bootstrap을 섞어 카드와 목록 화면을 꾸미는 문제이다. 풀이 파일(`C09Ex답.jsx`)을 함께 두었다.
+> CSS, SCSS, 인라인, React Bootstrap으로 카드와 목록 화면을 꾸민다. 풀이는 `C09Ex답.jsx`다.
 
 <br>
 

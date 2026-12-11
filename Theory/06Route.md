@@ -12,13 +12,17 @@
 
 ### 라우팅
 
-> 라우팅은 주소에 따라 보여 줄 컴포넌트를 바꾸는 기능이다. React는 HTML 한 장으로 동작하므로 `react-router-dom`이 주소 변화를 감지해 컴포넌트를 교체해 서버 요청 없이 화면을 전환한다. `npm install react-router-dom`으로 설치한다.
+> 라우팅은 주소에 따라 보여 줄 컴포넌트를 바꾸는 기능이다.
+
+`react-router-dom`이 서버 요청 없이 화면을 바꾼다(`npm install react-router-dom`).
 
 ---
 
 ### 설정
 
-> `BrowserRouter`로 앱을 감싸고 `Routes` 안에 `Route`를 주소별로 나열한다. `path`는 주소, `element`는 보여 줄 컴포넌트이다. 경로 변수는 `:이름`으로 쓰고 끝에 `?`를 붙이면 생략할 수 있다.
+> `BrowserRouter` 안의 `Routes`에 `Route`를 주소별로 쓴다.
+
+`path`는 주소, `element`는 컴포넌트다. 경로 변수는 `:이름`이며 `?`를 붙이면 생략할 수 있다.
 
 <br>
 
@@ -40,13 +44,18 @@
 
 ### Link
 
-> `<Link to="/About">`는 페이지를 새로 불러오지 않고 주소만 바꿔 컴포넌트를 교체한다. `<a href>`는 서버에 다시 요청해 화면이 새로고침되므로 내부 이동에는 `Link`를 쓴다.
+> `<Link to="/About">`는 새로고침 없이 이동한다. `<a href>`는 서버에 다시 요청하므로 내부 이동에는 `Link`를 쓴다.
 
 ---
 
 ### 값 전달
 
-> 값을 주소에 담아 전달하는 방법은 두 가지이다. 쿼리 스트링(`/About?name=timo&age=100`)은 `useLocation().search`를 `URLSearchParams`로 해석해 `query.get("name")`으로 읽는다. 경로 변수(`/Contact/hong/40`)는 `useParams()`로 읽는다.
+> 주소로 값을 전달하는 방법은 두 가지다.
+
+| 방식 | 예 | 읽기 |
+| --- | --- | --- |
+| 쿼리 스트링 | `/About?name=timo&age=100` | `useLocation().search`, `URLSearchParams` |
+| 경로 변수 | `/Contact/hong/40` | `useParams()` |
 
 <br>
 
@@ -56,7 +65,7 @@
 
 ### 연습문제
 
-> 여러 페이지와 메뉴를 만들고 쿼리 스트링과 경로 변수로 값을 전달하는 문제를 풀었다.
+> 메뉴와 페이지를 만들고 두 방식으로 값을 전달한다.
 
 <br>
 
