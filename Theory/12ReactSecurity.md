@@ -13,19 +13,33 @@
 
 ### 토큰 쿠키 방식
 
-> 서버가 로그인에 성공하면 JWT access-token을 HttpOnly 쿠키로 내려 준다. HttpOnly 쿠키는 JavaScript가 읽을 수 없어서 XSS로 토큰을 훔치기 어렵고, 브라우저가 이후 요청에 자동으로 실어 보낸다. 그래서 React는 토큰을 직접 저장하거나 헤더에 넣지 않는다. refresh-token은 서버가 Redis에 보관하고 access-token이 만료되면 서버 필터가 재발급한다.
+> 로그인하면 서버가 JWT access-token을 HttpOnly 쿠키로 내려 준다.
+
+- JavaScript가 읽지 못해 XSS로 훔치기 어렵다.
+- 브라우저가 자동으로 보내므로 React는 토큰을 저장하지 않는다.
+- refresh-token은 Redis에 두고 만료되면 서버가 재발급한다.
 
 ---
 
 ### withCredentials
 
-> 다른 출처의 서버와 쿠키를 주고받으려면 axios에 `withCredentials: true`를 주고, 서버 CORS 설정에서도 `allowCredentials(true)`와 구체적인 출처를 지정해야 한다(출처를 `*`로 두면 쿠키를 쓸 수 없다). 두 설정이 짝이다.
+> 다른 출처와 쿠키를 주고받으려면 양쪽에 설정한다.
+
+| 위치 | 설정 |
+| --- | --- |
+| axios | `withCredentials: true` |
+| 서버 CORS | `allowCredentials(true)`, 출처는 `*` 대신 지정 |
 
 ---
 
 ### axios 인터셉터
 
-> `axios.create`로 공통 설정(`baseURL`, `withCredentials`)을 가진 인스턴스를 만들고, 인터셉터로 반복되는 처리를 모은다. 요청 인터셉터는 보호된 API를 호출하기 전에 `/validate`로 로그인 상태를 확인해 로그인하지 않았으면 로그인 화면으로 보낸다. 응답 인터셉터는 401(미인증) 응답을 받으면 로그인 화면으로 이동시킨다.
+> `axios.create`로 `baseURL`, `withCredentials`를 가진 인스턴스를 만들고 인터셉터를 단다.
+
+| 인터셉터 | 하는 일 |
+| --- | --- |
+| 요청 | `/validate`로 로그인 확인 |
+| 응답 | 401이면 로그인 화면 이동 |
 
 <br>
 
@@ -35,7 +49,7 @@
 
 ### 로그인과 로그아웃
 
-> 로그인 화면은 아이디와 비밀번호를 JSON으로 서버에 보내고, 처음 열릴 때 이미 로그인된 상태인지 서버에 확인한다. 로그아웃 화면은 열리면 서버의 로그아웃 API를 호출해 Redis의 refresh-token과 쿠키를 지운 뒤 로그인 화면으로 이동한다. 보호 화면(사용자 정보)은 쿠키의 JWT로 서버에서 사용자 정보를 받아 보여 준다.
+> 로그인은 아이디와 비밀번호를 JSON으로 보내고, 로그아웃은 refresh-token과 쿠키를 지운 뒤 로그인 화면으로 간다. 사용자 정보 화면은 쿠키의 JWT로 조회한다.
 
 <br>
 
@@ -45,7 +59,9 @@
 
 ### 서버 보안 설정
 
-> 서버는 세션을 쓰지 않는 무상태 설정, JWT 인증 필터, 로그인과 로그아웃 핸들러, REST 방식 예외 응답(401, 403 JSON)을 구성한다. 개념은 Spring Boot 정리의 Security 문서(기본, OAuth2, JWT, Redis)와 같다. 연습 폴더(`RS07Practice...`)는 직접 실습한 버전이고 `Ref` 폴더는 참고용 원본이다.
+> 서버는 무상태 설정, JWT 필터, 로그인과 로그아웃 핸들러, 401과 403 JSON 응답으로 구성한다.
+
+`RS07Practice...`는 실습, `Ref`는 참고 폴더다.
 
 <br>
 
@@ -55,8 +71,8 @@
 
 ### 참고 문서
 
-> 서버 구성 설명(`GuideBackend.md`)과 화면 제작 안내(`GuideFrontend.html`)를 함께 두었다.
+> 서버 설명(`GuideBackend.md`)과 화면 안내(`GuideFrontend.html`)가 있다.
 
 <br>
 
-- 예제 코드: [백엔드 가이드](../RS07SecurityGuide/GuideBackend.md), [프론트엔드 가이드](../RS07SecurityGuide/GuideFrontend.html)
+- 예제 코드: [백엔드 가이드](../RS07SecurityGuide/GuideBackend.md) `강의 자료`, [프론트엔드 가이드](../RS07SecurityGuide/GuideFrontend.html)
