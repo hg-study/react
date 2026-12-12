@@ -1,3 +1,5 @@
+> 강의에서 제공받은 참고 자료입니다.
+
 # 🔐 07_SPRINGSECURITY — 백엔드(BN) 가이드
 
 > 기준 소스: `07_SPRINGSECURITY/BN` (실제 작업본, 패키지 `Config / Controller / Domain` 대문자)

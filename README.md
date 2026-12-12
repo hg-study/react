@@ -164,5 +164,5 @@
     - [전역 예외 처리](./RS07SecurityBn/src/main/java/com/example/demo/config/auth/exception/GlobalExceptionHandler.java)
     - [REST 컨트롤러](./RS07SecurityBn/src/main/java/com/example/demo/controller/UserRestController.java)
     - [Redis 설정](./RS07SecurityBn/src/main/java/com/example/demo/config/auth/redis/RedisConfig.java)
-    - [백엔드 가이드](./RS07SecurityGuide/GuideBackend.md)
+    - [백엔드 가이드](./RS07SecurityGuide/GuideBackend.md) `강의 자료`
     - [프론트엔드 가이드](./RS07SecurityGuide/GuideFrontend.html)
